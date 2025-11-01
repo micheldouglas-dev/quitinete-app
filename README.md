@@ -1,2 +1,7 @@
-# quitinete-app
-🏠 Plataforma digital para simplificar aluguel de quitinetes - Busca inteligente com mapas clusterizados, filtros avançados e gestão completa de contratos. Desenvolvida em FlutterFlow + Supabase.
+# Quitinete
+
+A new Flutter project.
+
+## Getting Started
+
+FlutterFlow projects are built to run on the Flutter _stable_ release.
