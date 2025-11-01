@@ -199,7 +199,7 @@ class _ComponeteFiltroWidgetState extends State<ComponeteFiltroWidget>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Localização',
+                              'Filtros',
                               style: FlutterFlowTheme.of(context)
                                   .headlineMedium
                                   .override(
@@ -214,23 +214,35 @@ class _ComponeteFiltroWidgetState extends State<ComponeteFiltroWidget>
                         ),
                       ),
                     ),
-                    if ((((_model.filtroPrecoMinimo == _model.limiteMinimo) &&
-                                        (_model.filtroPrecoMaximo ==
-                                            _model.limiteMaximo)
-                                    ? true
-                                    : false) &&
-                                ((_model.filtroMetragemMinimo ==
-                                            _model.limiteMetragemMinimo) &&
-                                        (_model.filtroMetragemMaxima ==
-                                            _model.limiteMetragemMaxima)
-                                    ? true
-                                    : false) &&
-                                (_model.choiQuartosValue == 'Todos') &&
-                                (_model.choiSuitesValue == 'Todos') &&
-                                (_model.choiBanheirosValue == 'Todos') &&
-                                (_model.choiVagasValue == 'Todos')
-                            ? false
-                            : true)
+                    if (((_model.filtroPrecoMinimo == _model.limiteMinimo) &&
+                                    (_model.filtroPrecoMaximo ==
+                                        _model.limiteMaximo)
+                                ? true
+                                : false) &&
+                            ((_model.filtroMetragemMinimo ==
+                                        _model.limiteMetragemMinimo) &&
+                                    (_model.filtroMetragemMaxima ==
+                                        _model.limiteMetragemMaxima)
+                                ? true
+                                : false) &&
+                            (_model.choiQuartosValue == 'Todos') &&
+                            (_model.choiSuitesValue == 'Todos') &&
+                            (_model.choiBanheirosValue == 'Todos') &&
+                            (_model.choiVagasValue == 'Todos') &&
+                            !((_model.cboxTipoValues?.length == 2) ||
+                                (_model.cboxTipoValues?.length == 1)) &&
+                            !_model.sthExclusivoValue! &&
+                            !_model.cboxMobiliaValue! &&
+                            !_model.cboxPetsValue! &&
+                            !_model.cboxQuintalValue! &&
+                            !_model.cboxPiscinaValue! &&
+                            !_model.cboxServicoValue! &&
+                            !_model.cboxChurrasqueiraValue! &&
+                            !_model.cboxInternetValue! &&
+                            !_model.cboxEnergiaValue! &&
+                            !_model.cboxAguaValue! &&
+                            !(_model.dropBairroValue != null &&
+                                (_model.dropBairroValue)!.isNotEmpty)
                         ? true
                         : false)
                       Divider(
@@ -252,1218 +264,287 @@ class _ComponeteFiltroWidgetState extends State<ComponeteFiltroWidget>
                             (_model.choiQuartosValue == 'Todos') &&
                             (_model.choiSuitesValue == 'Todos') &&
                             (_model.choiBanheirosValue == 'Todos') &&
-                            (_model.choiVagasValue == 'Todos')
+                            (_model.choiVagasValue == 'Todos') &&
+                            !((_model.cboxTipoValues?.length == 2) ||
+                                (_model.cboxTipoValues?.length == 1)) &&
+                            !_model.sthExclusivoValue! &&
+                            !_model.cboxMobiliaValue! &&
+                            !_model.cboxPetsValue! &&
+                            !_model.cboxQuintalValue! &&
+                            !_model.cboxPiscinaValue! &&
+                            !_model.cboxServicoValue! &&
+                            !_model.cboxChurrasqueiraValue! &&
+                            !_model.cboxInternetValue! &&
+                            !_model.cboxEnergiaValue! &&
+                            !_model.cboxAguaValue! &&
+                            !(_model.dropBairroValue != null &&
+                                (_model.dropBairroValue)!.isNotEmpty)
                         ? false
                         : true)
                       Container(
                         width: MediaQuery.sizeOf(context).width * 1.0,
+                        constraints: BoxConstraints(
+                          maxHeight: 230.0,
+                        ),
                         decoration: BoxDecoration(
                           color: FlutterFlowTheme.of(context).cinzaMedio,
                         ),
                         child: Padding(
                           padding: EdgeInsetsDirectional.fromSTEB(
                               32.0, 0.0, 32.0, 0.0),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.max,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'FIltros escolhidos',
-                                style: FlutterFlowTheme.of(context)
-                                    .headlineMedium
-                                    .override(
-                                      fontFamily: 'Host Grotesk',
-                                      letterSpacing: 0.0,
-                                      lineHeight: 1.2,
+                          child: SingleChildScrollView(
+                            primary: false,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.max,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisSize: MainAxisSize.max,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      'FIltros escolhidos',
+                                      style: FlutterFlowTheme.of(context)
+                                          .titleLarge
+                                          .override(
+                                            fontFamily: 'Host Grotesk',
+                                            letterSpacing: 0.0,
+                                            lineHeight: 1.2,
+                                          ),
                                     ),
-                              ),
-                              Wrap(
-                                spacing: 8.0,
-                                runSpacing: 8.0,
-                                alignment: WrapAlignment.start,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                direction: Axis.horizontal,
-                                runAlignment: WrapAlignment.center,
-                                verticalDirection: VerticalDirection.down,
-                                clipBehavior: Clip.none,
-                                children: [
-                                  if ((_model.filtroPrecoMinimo ==
-                                              _model.limiteMinimo) &&
-                                          (_model.filtroPrecoMaximo ==
-                                              _model.limiteMaximo)
-                                      ? false
-                                      : true)
-                                    Container(
-                                      height: 32.0,
-                                      decoration: BoxDecoration(
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryText,
-                                        borderRadius:
-                                            BorderRadius.circular(24.0),
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 6.0, 0.0),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              () {
-                                                if ((_model.filtroPrecoMinimo !=
-                                                        _model.limiteMinimo) &&
-                                                    (_model.filtroPrecoMaximo !=
-                                                        _model.limiteMaximo)) {
-                                                  return '${formatNumber(
-                                                    _model.filtroPrecoMinimo,
-                                                    formatType:
-                                                        FormatType.decimal,
-                                                    decimalType: DecimalType
-                                                        .commaDecimal,
-                                                    currency: 'R\$ ',
-                                                  )} a ${formatNumber(
-                                                    _model.filtroPrecoMaximo,
-                                                    formatType:
-                                                        FormatType.decimal,
-                                                    decimalType: DecimalType
-                                                        .commaDecimal,
-                                                    currency: 'R\$ ',
-                                                  )}';
-                                                } else if (_model
-                                                        .filtroPrecoMinimo !=
-                                                    _model.limiteMinimo) {
-                                                  return 'A partir de ${formatNumber(
-                                                    _model.filtroPrecoMinimo,
-                                                    formatType:
-                                                        FormatType.decimal,
-                                                    decimalType: DecimalType
-                                                        .commaDecimal,
-                                                    currency: 'R\$ ',
-                                                  )}';
-                                                } else if (_model
-                                                        .filtroPrecoMaximo !=
-                                                    _model.limiteMaximo) {
-                                                  return 'Até ${formatNumber(
-                                                    _model.filtroPrecoMaximo,
-                                                    formatType:
-                                                        FormatType.decimal,
-                                                    decimalType: DecimalType
-                                                        .commaDecimal,
-                                                    currency: 'R\$ ',
-                                                  )}';
-                                                } else if (_model
-                                                        .filtroPrecoMinimo ==
-                                                    _model.filtroPrecoMaximo) {
-                                                  return formatNumber(
-                                                    _model.filtroPrecoMinimo,
-                                                    formatType:
-                                                        FormatType.decimal,
-                                                    decimalType: DecimalType
-                                                        .commaDecimal,
-                                                    currency: 'R\$ ',
-                                                  );
-                                                } else {
-                                                  return '';
-                                                }
-                                              }(),
-                                              style: FlutterFlowTheme.of(
-                                                      context)
-                                                  .labelMedium
-                                                  .override(
-                                                    font: GoogleFonts.poppins(
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontStyle:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .labelMedium
-                                                              .fontStyle,
-                                                    ),
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryBackground,
-                                                    letterSpacing: 0.0,
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
-                                            ),
-                                            InkWell(
-                                              splashColor: Colors.transparent,
-                                              focusColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
-                                              onTap: () async {
-                                                _model.filtroPrecoMinimo =
-                                                    _model.limiteMinimo!;
-                                                _model.filtroPrecoMaximo =
-                                                    _model.limiteMaximo!;
-                                                safeSetState(() {});
-                                                safeSetState(() {
-                                                  _model
-                                                      .txfValorMinTextController
-                                                      ?.text = FFAppState()
-                                                              .filtroBusca
-                                                              .tipoValor ==
-                                                          'Valor total'
-                                                      ? formatNumber(
-                                                          FFAppState()
-                                                              .filtroBusca
-                                                              .valorTotalMin,
-                                                          formatType: FormatType
-                                                              .decimal,
-                                                          decimalType:
-                                                              DecimalType
-                                                                  .commaDecimal,
-                                                          currency: 'R\$ ',
-                                                        )
-                                                      : formatNumber(
-                                                          FFAppState()
-                                                              .filtroBusca
-                                                              .valorAluguelMin,
-                                                          formatType: FormatType
-                                                              .decimal,
-                                                          decimalType:
-                                                              DecimalType
-                                                                  .commaDecimal,
-                                                          currency: 'R\$ ',
-                                                        );
-
-                                                  _model
-                                                      .txfValorMaxTextController
-                                                      ?.text = FFAppState()
-                                                              .filtroBusca
-                                                              .tipoValor ==
-                                                          'Valor total'
-                                                      ? formatNumber(
-                                                          FFAppState()
-                                                              .filtroBusca
-                                                              .valorTotalMax,
-                                                          formatType: FormatType
-                                                              .decimal,
-                                                          decimalType:
-                                                              DecimalType
-                                                                  .commaDecimal,
-                                                          currency: 'R\$ ',
-                                                        )
-                                                      : formatNumber(
-                                                          FFAppState()
-                                                              .filtroBusca
-                                                              .valorAluguelMax,
-                                                          formatType: FormatType
-                                                              .decimal,
-                                                          decimalType:
-                                                              DecimalType
-                                                                  .commaDecimal,
-                                                          currency: 'R\$ ',
-                                                        );
-                                                });
-                                              },
-                                              child: Icon(
-                                                FFIcons.kcloseLine,
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryBackground,
-                                                size: 18.0,
-                                              ),
-                                            ),
-                                          ].divide(SizedBox(width: 6.0)),
-                                        ),
-                                      ),
-                                    ),
-                                  if ((_model.filtroPrecoMinimo ==
-                                              _model.limiteMinimo) &&
-                                          (_model.filtroPrecoMaximo ==
-                                              _model.limiteMaximo)
-                                      ? false
-                                      : true)
-                                    Container(
-                                      height: 32.0,
-                                      decoration: BoxDecoration(
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryText,
-                                        borderRadius:
-                                            BorderRadius.circular(24.0),
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 6.0, 0.0),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              () {
-                                                if (_model.cboxTipoValues
-                                                        ?.length ==
-                                                    1) {
-                                                  return 'Apenas ${_model.cboxTipoValues?.firstOrNull}s';
-                                                } else if (_model.cboxTipoValues
-                                                        ?.length ==
-                                                    2) {
-                                                  return 'Apenas ${_model.cboxTipoValues?.firstOrNull}s e ${_model.cboxTipoValues?.lastOrNull}s';
-                                                } else {
-                                                  return 'Todos os tipos';
-                                                }
-                                              }(),
-                                              style: FlutterFlowTheme.of(
-                                                      context)
-                                                  .labelMedium
-                                                  .override(
-                                                    font: GoogleFonts.poppins(
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontStyle:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .labelMedium
-                                                              .fontStyle,
-                                                    ),
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryBackground,
-                                                    letterSpacing: 0.0,
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
-                                            ),
-                                            InkWell(
-                                              splashColor: Colors.transparent,
-                                              focusColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
-                                              onTap: () async {
-                                                FFAppState().filtroBusca =
-                                                    FiltroBuscaStruct(
-                                                  tipo: _model.tiposDisponiveis,
+                                    InkWell(
+                                      splashColor: Colors.transparent,
+                                      focusColor: Colors.transparent,
+                                      hoverColor: Colors.transparent,
+                                      highlightColor: Colors.transparent,
+                                      onTap: () async {
+                                        _model.filtroPrecoMinimo =
+                                            _model.limiteMinimo!;
+                                        _model.filtroPrecoMaximo =
+                                            _model.limiteMaximo!;
+                                        _model.filtroMetragemMinimo =
+                                            _model.limiteMetragemMinimo;
+                                        _model.filtroMetragemMaxima =
+                                            _model.limiteMetragemMaxima;
+                                        safeSetState(() {});
+                                        safeSetState(() {
+                                          _model.txfValorMinTextController
+                                              ?.text = FFAppState()
+                                                      .filtroBusca
+                                                      .tipoValor ==
+                                                  'Valor total'
+                                              ? formatNumber(
+                                                  FFAppState()
+                                                      .filtroBusca
+                                                      .valorTotalMin,
+                                                  formatType:
+                                                      FormatType.decimal,
+                                                  decimalType:
+                                                      DecimalType.commaDecimal,
+                                                  currency: 'R\$ ',
+                                                )
+                                              : formatNumber(
+                                                  FFAppState()
+                                                      .filtroBusca
+                                                      .valorAluguelMin,
+                                                  formatType:
+                                                      FormatType.decimal,
+                                                  decimalType:
+                                                      DecimalType.commaDecimal,
+                                                  currency: 'R\$ ',
                                                 );
-                                                safeSetState(() {});
-                                                safeSetState(() {
-                                                  _model.cboxTipoValueController
-                                                          ?.value =
-                                                      FFAppState()
-                                                          .filtroBusca
-                                                          .tipo;
-                                                });
-                                              },
-                                              child: Icon(
-                                                FFIcons.kcloseLine,
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryBackground,
-                                                size: 18.0,
-                                              ),
-                                            ),
-                                          ].divide(SizedBox(width: 6.0)),
-                                        ),
-                                      ),
-                                    ),
-                                  if ((_model.filtroPrecoMinimo ==
-                                              _model.limiteMinimo) &&
-                                          (_model.filtroPrecoMaximo ==
-                                              _model.limiteMaximo)
-                                      ? false
-                                      : true)
-                                    Container(
-                                      height: 32.0,
-                                      decoration: BoxDecoration(
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryText,
-                                        borderRadius:
-                                            BorderRadius.circular(24.0),
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 6.0, 0.0),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              '',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
-                                                  .labelMedium
-                                                  .override(
-                                                    font: GoogleFonts.poppins(
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontStyle:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .labelMedium
-                                                              .fontStyle,
-                                                    ),
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryBackground,
-                                                    letterSpacing: 0.0,
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
-                                            ),
-                                            InkWell(
-                                              splashColor: Colors.transparent,
-                                              focusColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
-                                              onTap: () async {
-                                                FFAppState().filtroBusca =
-                                                    FiltroBuscaStruct(
-                                                  tipo: _model.tiposDisponiveis,
+
+                                          _model.txfValorMaxTextController
+                                              ?.text = FFAppState()
+                                                      .filtroBusca
+                                                      .tipoValor ==
+                                                  'Valor total'
+                                              ? formatNumber(
+                                                  FFAppState()
+                                                      .filtroBusca
+                                                      .valorTotalMax,
+                                                  formatType:
+                                                      FormatType.decimal,
+                                                  decimalType:
+                                                      DecimalType.commaDecimal,
+                                                  currency: 'R\$ ',
+                                                )
+                                              : formatNumber(
+                                                  FFAppState()
+                                                      .filtroBusca
+                                                      .valorAluguelMax,
+                                                  formatType:
+                                                      FormatType.decimal,
+                                                  decimalType:
+                                                      DecimalType.commaDecimal,
+                                                  currency: 'R\$ ',
                                                 );
-                                                safeSetState(() {});
-                                                safeSetState(() {
-                                                  _model.cboxTipoValueController
-                                                          ?.value =
-                                                      FFAppState()
-                                                          .filtroBusca
-                                                          .tipo;
-                                                });
-                                              },
-                                              child: Icon(
-                                                FFIcons.kcloseLine,
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryBackground,
-                                                size: 18.0,
-                                              ),
-                                            ),
-                                          ].divide(SizedBox(width: 6.0)),
-                                        ),
-                                      ),
-                                    ),
-                                  if (_model.choiQuartosValue == 'Todos'
-                                      ? false
-                                      : true)
-                                    Container(
-                                      height: 32.0,
-                                      decoration: BoxDecoration(
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryText,
-                                        borderRadius:
-                                            BorderRadius.circular(24.0),
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 6.0, 0.0),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              '${_model.choiQuartosValue}${_model.choiQuartosValue == '  1  ' ? 'quarto' : 'quartos'}',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
-                                                  .labelMedium
-                                                  .override(
-                                                    font: GoogleFonts.poppins(
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontStyle:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .labelMedium
-                                                              .fontStyle,
-                                                    ),
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryBackground,
-                                                    letterSpacing: 0.0,
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
-                                            ),
-                                            InkWell(
-                                              splashColor: Colors.transparent,
-                                              focusColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
-                                              onTap: () async {
-                                                safeSetState(() {
-                                                  _model
-                                                      .choiQuartosValueController
-                                                      ?.value = ['Todos'];
-                                                });
-                                              },
-                                              child: Icon(
-                                                FFIcons.kcloseLine,
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryBackground,
-                                                size: 18.0,
-                                              ),
-                                            ),
-                                          ].divide(SizedBox(width: 6.0)),
-                                        ),
-                                      ),
-                                    ),
-                                  if (_model.choiSuitesValue == 'Todos'
-                                      ? false
-                                      : true)
-                                    Container(
-                                      height: 32.0,
-                                      decoration: BoxDecoration(
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryText,
-                                        borderRadius:
-                                            BorderRadius.circular(24.0),
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 6.0, 0.0),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              '${_model.choiSuitesValue}${_model.choiSuitesValue == '1+' ? 'suite' : 'suites'}',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
-                                                  .labelMedium
-                                                  .override(
-                                                    font: GoogleFonts.poppins(
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontStyle:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .labelMedium
-                                                              .fontStyle,
-                                                    ),
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryBackground,
-                                                    letterSpacing: 0.0,
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
-                                            ),
-                                            InkWell(
-                                              splashColor: Colors.transparent,
-                                              focusColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
-                                              onTap: () async {
-                                                safeSetState(() {
-                                                  _model
-                                                      .choiSuitesValueController
-                                                      ?.value = ['Todos'];
-                                                });
-                                              },
-                                              child: Icon(
-                                                FFIcons.kcloseLine,
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryBackground,
-                                                size: 18.0,
-                                              ),
-                                            ),
-                                          ].divide(SizedBox(width: 6.0)),
-                                        ),
-                                      ),
-                                    ),
-                                  if (_model.choiBanheirosValue == 'Todos'
-                                      ? false
-                                      : true)
-                                    Container(
-                                      height: 32.0,
-                                      decoration: BoxDecoration(
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryText,
-                                        borderRadius:
-                                            BorderRadius.circular(24.0),
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 6.0, 0.0),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              '${_model.choiBanheirosValue}${_model.choiBanheirosValue == '  1  ' ? ' banheiro' : ' banheiros'}',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
-                                                  .labelMedium
-                                                  .override(
-                                                    font: GoogleFonts.poppins(
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontStyle:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .labelMedium
-                                                              .fontStyle,
-                                                    ),
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryBackground,
-                                                    letterSpacing: 0.0,
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
-                                            ),
-                                            InkWell(
-                                              splashColor: Colors.transparent,
-                                              focusColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
-                                              onTap: () async {
-                                                safeSetState(() {
-                                                  _model
-                                                      .choiBanheirosValueController
-                                                      ?.value = ['Todos'];
-                                                });
-                                              },
-                                              child: Icon(
-                                                FFIcons.kcloseLine,
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryBackground,
-                                                size: 18.0,
-                                              ),
-                                            ),
-                                          ].divide(SizedBox(width: 6.0)),
-                                        ),
-                                      ),
-                                    ),
-                                  if (_model.choiVagasValue == 'Todos'
-                                      ? false
-                                      : true)
-                                    Container(
-                                      height: 32.0,
-                                      decoration: BoxDecoration(
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryText,
-                                        borderRadius:
-                                            BorderRadius.circular(24.0),
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 6.0, 0.0),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              '${_model.choiVagasValue}${_model.choiVagasValue == '  1  ' ? 'vaga' : 'vagas'}',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
-                                                  .labelMedium
-                                                  .override(
-                                                    font: GoogleFonts.poppins(
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontStyle:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .labelMedium
-                                                              .fontStyle,
-                                                    ),
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryBackground,
-                                                    letterSpacing: 0.0,
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
-                                            ),
-                                            InkWell(
-                                              splashColor: Colors.transparent,
-                                              focusColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
-                                              onTap: () async {
-                                                safeSetState(() {
-                                                  _model
-                                                      .choiVagasValueController
-                                                      ?.value = ['Todos'];
-                                                });
-                                              },
-                                              child: Icon(
-                                                FFIcons.kcloseLine,
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryBackground,
-                                                size: 18.0,
-                                              ),
-                                            ),
-                                          ].divide(SizedBox(width: 6.0)),
-                                        ),
-                                      ),
-                                    ),
-                                  if ((_model.filtroMetragemMinimo ==
-                                              _model.limiteMetragemMinimo) &&
-                                          (_model.filtroMetragemMaxima ==
-                                              _model.limiteMetragemMaxima)
-                                      ? false
-                                      : true)
-                                    Container(
-                                      height: 32.0,
-                                      decoration: BoxDecoration(
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryText,
-                                        borderRadius:
-                                            BorderRadius.circular(24.0),
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 6.0, 0.0),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              () {
-                                                if ((_model.filtroMetragemMinimo !=
-                                                        _model
-                                                            .limiteMetragemMinimo) &&
-                                                    (_model.filtroMetragemMaxima !=
-                                                        _model
-                                                            .limiteMetragemMaxima)) {
-                                                  return '${formatNumber(
-                                                    _model.filtroMetragemMinimo,
-                                                    formatType:
-                                                        FormatType.custom,
-                                                    format: '#,##0.## m²',
-                                                    locale: 'pt_BR',
-                                                  )} a ${formatNumber(
-                                                    _model.filtroMetragemMaxima,
-                                                    formatType:
-                                                        FormatType.custom,
-                                                    format: '#,##0.## m²',
-                                                    locale: 'pt_BR',
-                                                  )}';
-                                                } else if (_model
-                                                        .filtroMetragemMinimo !=
-                                                    _model
-                                                        .limiteMetragemMinimo) {
-                                                  return 'A partir de ${formatNumber(
-                                                    _model.filtroMetragemMinimo,
-                                                    formatType:
-                                                        FormatType.custom,
-                                                    format: '#,##0.## m²',
-                                                    locale: 'pt_BR',
-                                                  )}';
-                                                } else if (_model
-                                                        .filtroMetragemMaxima !=
-                                                    _model
-                                                        .limiteMetragemMaxima) {
-                                                  return 'Até ${formatNumber(
-                                                    _model.filtroMetragemMaxima,
-                                                    formatType:
-                                                        FormatType.custom,
-                                                    format: '#,##0.## m²',
-                                                    locale: 'pt_BR',
-                                                  )}';
-                                                } else if (_model
-                                                        .filtroMetragemMinimo ==
-                                                    _model
-                                                        .filtroMetragemMaxima) {
-                                                  return formatNumber(
-                                                    _model.filtroMetragemMinimo,
-                                                    formatType:
-                                                        FormatType.custom,
-                                                    format: '#,##0.## m²',
-                                                    locale: 'pt_BR',
-                                                  );
-                                                } else {
-                                                  return '';
-                                                }
-                                              }(),
-                                              style: FlutterFlowTheme.of(
-                                                      context)
-                                                  .labelMedium
-                                                  .override(
-                                                    font: GoogleFonts.poppins(
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontStyle:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .labelMedium
-                                                              .fontStyle,
-                                                    ),
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryBackground,
-                                                    letterSpacing: 0.0,
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
-                                            ),
-                                            InkWell(
-                                              splashColor: Colors.transparent,
-                                              focusColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
-                                              onTap: () async {
-                                                _model.filtroMetragemMinimo =
-                                                    _model.limiteMetragemMinimo;
-                                                _model.filtroMetragemMaxima =
-                                                    _model.limiteMetragemMaxima;
-                                                safeSetState(() {});
-                                                safeSetState(() {
-                                                  _model
-                                                      .txfMetragemMinTextController
-                                                      ?.text = formatNumber(
-                                                    FFAppState()
-                                                        .filtroBusca
-                                                        .metrosQuadradosMin,
-                                                    formatType:
-                                                        FormatType.custom,
-                                                    format: '#,##0.## m²',
-                                                    locale: 'pt_BR',
-                                                  );
 
-                                                  _model
-                                                      .txfMetragemMaxTextController
-                                                      ?.text = formatNumber(
-                                                    FFAppState()
-                                                        .filtroBusca
-                                                        .metrosQuadradosMax,
-                                                    formatType:
-                                                        FormatType.custom,
-                                                    format: '#,##0.## m²',
-                                                    locale: 'pt_BR',
-                                                  );
-                                                });
-                                              },
-                                              child: Icon(
-                                                FFIcons.kcloseLine,
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryBackground,
-                                                size: 18.0,
-                                              ),
-                                            ),
-                                          ].divide(SizedBox(width: 6.0)),
-                                        ),
-                                      ),
-                                    ),
-                                  Container(
-                                    height: 32.0,
-                                    decoration: BoxDecoration(
-                                      color: FlutterFlowTheme.of(context)
-                                          .primaryText,
-                                      borderRadius: BorderRadius.circular(24.0),
-                                    ),
-                                    child: Padding(
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                          12.0, 0.0, 6.0, 0.0),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Text(
-                                            '',
-                                            style: FlutterFlowTheme.of(context)
-                                                .labelMedium
-                                                .override(
-                                                  font: GoogleFonts.poppins(
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .primaryBackground,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight: FontWeight.w600,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .labelMedium
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                          Icon(
-                                            FFIcons.kcloseLine,
-                                            color: FlutterFlowTheme.of(context)
-                                                .primaryBackground,
-                                            size: 18.0,
-                                          ),
-                                        ].divide(SizedBox(width: 6.0)),
-                                      ),
-                                    ),
-                                  ),
-                                  Container(
-                                    height: 32.0,
-                                    decoration: BoxDecoration(
-                                      color: FlutterFlowTheme.of(context)
-                                          .primaryText,
-                                      borderRadius: BorderRadius.circular(24.0),
-                                    ),
-                                    child: Padding(
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                          12.0, 0.0, 6.0, 0.0),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Text(
-                                            '',
-                                            style: FlutterFlowTheme.of(context)
-                                                .labelMedium
-                                                .override(
-                                                  font: GoogleFonts.poppins(
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .primaryBackground,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight: FontWeight.w600,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .labelMedium
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                          Icon(
-                                            FFIcons.kcloseLine,
-                                            color: FlutterFlowTheme.of(context)
-                                                .primaryBackground,
-                                            size: 18.0,
-                                          ),
-                                        ].divide(SizedBox(width: 6.0)),
-                                      ),
-                                    ),
-                                  ),
-                                  Container(
-                                    height: 32.0,
-                                    decoration: BoxDecoration(
-                                      color: FlutterFlowTheme.of(context)
-                                          .primaryText,
-                                      borderRadius: BorderRadius.circular(24.0),
-                                    ),
-                                    child: Padding(
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                          12.0, 0.0, 6.0, 0.0),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Text(
-                                            '',
-                                            style: FlutterFlowTheme.of(context)
-                                                .labelMedium
-                                                .override(
-                                                  font: GoogleFonts.poppins(
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .primaryBackground,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight: FontWeight.w600,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .labelMedium
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                          Icon(
-                                            FFIcons.kcloseLine,
-                                            color: FlutterFlowTheme.of(context)
-                                                .primaryBackground,
-                                            size: 18.0,
-                                          ),
-                                        ].divide(SizedBox(width: 6.0)),
-                                      ),
-                                    ),
-                                  ),
-                                  Container(
-                                    height: 32.0,
-                                    decoration: BoxDecoration(
-                                      color: FlutterFlowTheme.of(context)
-                                          .primaryText,
-                                      borderRadius: BorderRadius.circular(24.0),
-                                    ),
-                                    child: Padding(
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                          12.0, 0.0, 6.0, 0.0),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Text(
-                                            '',
-                                            style: FlutterFlowTheme.of(context)
-                                                .labelMedium
-                                                .override(
-                                                  font: GoogleFonts.poppins(
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .primaryBackground,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight: FontWeight.w600,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .labelMedium
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                          Icon(
-                                            FFIcons.kcloseLine,
-                                            color: FlutterFlowTheme.of(context)
-                                                .primaryBackground,
-                                            size: 18.0,
-                                          ),
-                                        ].divide(SizedBox(width: 6.0)),
-                                      ),
-                                    ),
-                                  ),
-                                  InkWell(
-                                    splashColor: Colors.transparent,
-                                    focusColor: Colors.transparent,
-                                    hoverColor: Colors.transparent,
-                                    highlightColor: Colors.transparent,
-                                    onTap: () async {
-                                      _model.filtroPrecoMinimo =
-                                          _model.limiteMinimo!;
-                                      _model.filtroPrecoMaximo =
-                                          _model.limiteMaximo!;
-                                      _model.filtroMetragemMinimo =
-                                          _model.limiteMetragemMinimo;
-                                      _model.filtroMetragemMaxima =
-                                          _model.limiteMetragemMaxima;
-                                      safeSetState(() {});
-                                      safeSetState(() {
-                                        _model.txfValorMinTextController
-                                            ?.text = FFAppState()
-                                                    .filtroBusca
-                                                    .tipoValor ==
-                                                'Valor total'
-                                            ? formatNumber(
-                                                FFAppState()
-                                                    .filtroBusca
-                                                    .valorTotalMin,
-                                                formatType: FormatType.decimal,
-                                                decimalType:
-                                                    DecimalType.commaDecimal,
-                                                currency: 'R\$ ',
-                                              )
-                                            : formatNumber(
-                                                FFAppState()
-                                                    .filtroBusca
-                                                    .valorAluguelMin,
-                                                formatType: FormatType.decimal,
-                                                decimalType:
-                                                    DecimalType.commaDecimal,
-                                                currency: 'R\$ ',
-                                              );
+                                          _model.txfMetragemMinTextController
+                                              ?.text = formatNumber(
+                                            FFAppState()
+                                                .filtroBusca
+                                                .metrosQuadradosMin,
+                                            formatType: FormatType.custom,
+                                            format: '#,##0.## m²',
+                                            locale: 'pt_BR',
+                                          );
 
-                                        _model.txfValorMaxTextController
-                                            ?.text = FFAppState()
-                                                    .filtroBusca
-                                                    .tipoValor ==
-                                                'Valor total'
-                                            ? formatNumber(
-                                                FFAppState()
-                                                    .filtroBusca
-                                                    .valorTotalMax,
-                                                formatType: FormatType.decimal,
-                                                decimalType:
-                                                    DecimalType.commaDecimal,
-                                                currency: 'R\$ ',
-                                              )
-                                            : formatNumber(
-                                                FFAppState()
-                                                    .filtroBusca
-                                                    .valorAluguelMax,
-                                                formatType: FormatType.decimal,
-                                                decimalType:
-                                                    DecimalType.commaDecimal,
-                                                currency: 'R\$ ',
-                                              );
-
-                                        _model.txfMetragemMinTextController
-                                            ?.text = formatNumber(
-                                          FFAppState()
+                                          _model.txfMetragemMaxTextController
+                                              ?.text = formatNumber(
+                                            FFAppState()
+                                                .filtroBusca
+                                                .metrosQuadradosMax,
+                                            formatType: FormatType.custom,
+                                            format: '#,##0.## m²',
+                                            locale: 'pt_BR',
+                                          );
+                                        });
+                                        safeSetState(() {
+                                          _model.dropBairroValueController
+                                              ?.reset();
+                                        });
+                                        safeSetState(() {
+                                          _model.sthExclusivoValue =
+                                              FFAppState()
+                                                  .filtroBusca
+                                                  .exclusivo;
+                                        });
+                                        safeSetState(() {
+                                          _model.cboxMobiliaValue = FFAppState()
                                               .filtroBusca
-                                              .metrosQuadradosMin,
-                                          formatType: FormatType.custom,
-                                          format: '#,##0.## m²',
-                                          locale: 'pt_BR',
-                                        );
-
-                                        _model.txfMetragemMaxTextController
-                                            ?.text = formatNumber(
-                                          FFAppState()
+                                              .temMobilia;
+                                          _model.cboxPetsValue = FFAppState()
                                               .filtroBusca
-                                              .metrosQuadradosMax,
-                                          formatType: FormatType.custom,
-                                          format: '#,##0.## m²',
-                                          locale: 'pt_BR',
+                                              .aceitaPet;
+                                          _model.cboxQuintalValue = FFAppState()
+                                              .filtroBusca
+                                              .temAreaVerde;
+                                          _model.cboxPiscinaValue = FFAppState()
+                                              .filtroBusca
+                                              .temPiscina;
+                                          _model.cboxServicoValue = FFAppState()
+                                              .filtroBusca
+                                              .temAreaServico;
+                                          _model.cboxChurrasqueiraValue =
+                                              FFAppState()
+                                                  .filtroBusca
+                                                  .temChurrasqueira;
+                                          _model.cboxInternetValue =
+                                              FFAppState()
+                                                  .filtroBusca
+                                                  .internetInclusa;
+                                          _model.cboxEnergiaValue = FFAppState()
+                                              .filtroBusca
+                                              .energiaInclusa;
+                                          _model.cboxAguaValue = FFAppState()
+                                              .filtroBusca
+                                              .aguaInclusa;
+                                        });
+                                        safeSetState(() {
+                                          _model.cboxTipoValueController
+                                              ?.value = _model.tiposDisponiveis;
+                                        });
+                                        safeSetState(() {
+                                          _model.choiQuartosValueController
+                                              ?.value = ['Todos'];
+                                        });
+                                        safeSetState(() {
+                                          _model.choiSuitesValueController
+                                              ?.value = ['Todos'];
+                                        });
+                                        safeSetState(() {
+                                          _model.choiBanheirosValueController
+                                              ?.value = ['Todos'];
+                                        });
+                                        safeSetState(() {
+                                          _model.choiVagasValueController
+                                              ?.value = ['Todos'];
+                                        });
+                                        FFAppState().filtroBusca =
+                                            FiltroBuscaStruct(
+                                          tipoValor: 'Valor total',
+                                          valorAluguelMax: _model.limiteMaximo,
+                                          valorAluguelMin: _model.limiteMinimo,
+                                          valorTotalMax: _model.limiteMaximo,
+                                          valorTotalMin: _model.limiteMinimo,
+                                          metrosQuadradosMax:
+                                              _model.limiteMetragemMaxima,
+                                          metrosQuadradosMin:
+                                              _model.limiteMetragemMinimo,
+                                          tipo: _model.tiposDisponiveis,
+                                          quartosMax: 10,
+                                          quartosMin: 0,
+                                          suitesMax: 10,
+                                          suitesMin: 0,
+                                          banheirosMax: 10,
+                                          banheirosMin: 0,
+                                          vagasMax: 10,
+                                          vagasMin: 0,
+                                          aceitaPet: false,
+                                          temMobilia: false,
+                                          temPiscina: false,
+                                          temChurrasqueira: false,
+                                          temAreaServico: false,
+                                          temAreaVerde: false,
+                                          internetInclusa: false,
+                                          aguaInclusa: false,
+                                          energiaInclusa: false,
+                                          exclusivo: false,
+                                          bairrosSelecionados: [],
                                         );
-                                      });
-                                      safeSetState(() {
-                                        _model.cboxTipoValueController?.value =
-                                            _model.tiposDisponiveis;
-                                      });
-                                      safeSetState(() {
-                                        _model.choiQuartosValueController
-                                            ?.value = ['Todos'];
-                                      });
-                                      safeSetState(() {
-                                        _model.choiSuitesValueController
-                                            ?.value = ['Todos'];
-                                      });
-                                      safeSetState(() {
-                                        _model.choiBanheirosValueController
-                                            ?.value = ['Todos'];
-                                      });
-                                      safeSetState(() {
-                                        _model.choiVagasValueController?.value =
-                                            ['Todos'];
-                                      });
-                                      FFAppState().filtroBusca =
-                                          FiltroBuscaStruct(
-                                        tipo: _model.tiposDisponiveis,
-                                        valorAluguelMax: _model.limiteMaximo,
-                                        valorTotalMax: _model.limiteMaximo,
-                                        tipoValor: 'Valor total',
-                                        valorAluguelMin: _model.limiteMinimo,
-                                        valorTotalMin: _model.limiteMinimo,
-                                        metrosQuadradosMax:
-                                            _model.limiteMetragemMaxima,
-                                        metrosQuadradosMin:
-                                            _model.limiteMetragemMinimo,
-                                        quartosMax: 10,
-                                        quartosMin: 0,
-                                        suitesMax: 10,
-                                        suitesMin: 0,
-                                        banheirosMax: 10,
-                                        banheirosMin: 0,
-                                        vagasMax: 10,
-                                        vagasMin: 0,
-                                      );
-                                      safeSetState(() {});
-                                      _model.outFiltroLimpar =
-                                          await QuitinetesComFotoTable()
-                                              .queryRows(
-                                        queryFn: (q) => q.neqOrNull(
-                                          'status',
-                                          'Ocupado',
-                                        ),
-                                      );
-                                      await widget.atualizarBuscar?.call(
-                                        _model.outFiltroLimpar!,
-                                      );
-
-                                      safeSetState(() {});
-                                    },
-                                    child: Container(
-                                      height: 32.0,
-                                      decoration: BoxDecoration(
-                                        color: FlutterFlowTheme.of(context)
-                                            .secondaryBackground,
-                                        borderRadius:
-                                            BorderRadius.circular(24.0),
-                                        border: Border.all(
+                                        safeSetState(() {});
+                                      },
+                                      child: Container(
+                                        height: 32.0,
+                                        decoration: BoxDecoration(
                                           color: FlutterFlowTheme.of(context)
-                                              .cinzaMedio,
-                                          width: 1.0,
+                                              .secondaryBackground,
+                                          borderRadius:
+                                              BorderRadius.circular(24.0),
+                                          border: Border.all(
+                                            color: FlutterFlowTheme.of(context)
+                                                .cinzaMedio,
+                                            width: 1.0,
+                                          ),
                                         ),
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            6.0, 0.0, 12.0, 0.0),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Icon(
-                                              FFIcons.kcloseCircleFill,
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .secondaryText,
-                                              size: 18.0,
-                                            ),
-                                            Text(
-                                              'Redefinir filtro',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
-                                                  .labelMedium
-                                                  .override(
-                                                    font: GoogleFonts.poppins(
+                                        child: Padding(
+                                          padding:
+                                              EdgeInsetsDirectional.fromSTEB(
+                                                  6.0, 0.0, 12.0, 0.0),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            children: [
+                                              Icon(
+                                                FFIcons.kcloseCircleFill,
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryText,
+                                                size: 18.0,
+                                              ),
+                                              Text(
+                                                'Redefinir filtro',
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .labelMedium
+                                                    .override(
+                                                      font: GoogleFonts.poppins(
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontStyle,
+                                                      ),
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .secondaryText,
+                                                      letterSpacing: 0.0,
                                                       fontWeight:
                                                           FontWeight.w600,
                                                       fontStyle:
@@ -1472,29 +553,1800 @@ class _ComponeteFiltroWidgetState extends State<ComponeteFiltroWidget>
                                                               .labelMedium
                                                               .fontStyle,
                                                     ),
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .secondaryText,
-                                                    letterSpacing: 0.0,
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
-                                            ),
-                                          ].divide(SizedBox(width: 6.0)),
+                                              ),
+                                            ].divide(SizedBox(width: 6.0)),
+                                          ),
                                         ),
                                       ),
                                     ),
+                                  ].divide(SizedBox(width: 12.0)),
+                                ),
+                                SingleChildScrollView(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.max,
+                                    children: [
+                                      Wrap(
+                                        spacing: 8.0,
+                                        runSpacing: 8.0,
+                                        alignment: WrapAlignment.start,
+                                        crossAxisAlignment:
+                                            WrapCrossAlignment.center,
+                                        direction: Axis.horizontal,
+                                        runAlignment: WrapAlignment.center,
+                                        verticalDirection:
+                                            VerticalDirection.down,
+                                        clipBehavior: Clip.none,
+                                        children: [
+                                          if ((_model.filtroPrecoMinimo ==
+                                                      _model.limiteMinimo) &&
+                                                  (_model.filtroPrecoMaximo ==
+                                                      _model.limiteMaximo)
+                                              ? false
+                                              : true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      () {
+                                                        if ((_model.filtroPrecoMinimo !=
+                                                                _model
+                                                                    .limiteMinimo) &&
+                                                            (_model.filtroPrecoMaximo !=
+                                                                _model
+                                                                    .limiteMaximo)) {
+                                                          return '${formatNumber(
+                                                            _model
+                                                                .filtroPrecoMinimo,
+                                                            formatType:
+                                                                FormatType
+                                                                    .decimal,
+                                                            decimalType:
+                                                                DecimalType
+                                                                    .commaDecimal,
+                                                            currency: 'R\$ ',
+                                                          )} a ${formatNumber(
+                                                            _model
+                                                                .filtroPrecoMaximo,
+                                                            formatType:
+                                                                FormatType
+                                                                    .decimal,
+                                                            decimalType:
+                                                                DecimalType
+                                                                    .commaDecimal,
+                                                            currency: 'R\$ ',
+                                                          )}';
+                                                        } else if (_model
+                                                                .filtroPrecoMinimo !=
+                                                            _model
+                                                                .limiteMinimo) {
+                                                          return 'A partir de ${formatNumber(
+                                                            _model
+                                                                .filtroPrecoMinimo,
+                                                            formatType:
+                                                                FormatType
+                                                                    .decimal,
+                                                            decimalType:
+                                                                DecimalType
+                                                                    .commaDecimal,
+                                                            currency: 'R\$ ',
+                                                          )}';
+                                                        } else if (_model
+                                                                .filtroPrecoMaximo !=
+                                                            _model
+                                                                .limiteMaximo) {
+                                                          return 'Até ${formatNumber(
+                                                            _model
+                                                                .filtroPrecoMaximo,
+                                                            formatType:
+                                                                FormatType
+                                                                    .decimal,
+                                                            decimalType:
+                                                                DecimalType
+                                                                    .commaDecimal,
+                                                            currency: 'R\$ ',
+                                                          )}';
+                                                        } else if (_model
+                                                                .filtroPrecoMinimo ==
+                                                            _model
+                                                                .filtroPrecoMaximo) {
+                                                          return formatNumber(
+                                                            _model
+                                                                .filtroPrecoMinimo,
+                                                            formatType:
+                                                                FormatType
+                                                                    .decimal,
+                                                            decimalType:
+                                                                DecimalType
+                                                                    .commaDecimal,
+                                                            currency: 'R\$ ',
+                                                          );
+                                                        } else {
+                                                          return '';
+                                                        }
+                                                      }(),
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        _model.filtroPrecoMinimo =
+                                                            _model
+                                                                .limiteMinimo!;
+                                                        _model.filtroPrecoMaximo =
+                                                            _model
+                                                                .limiteMaximo!;
+                                                        safeSetState(() {});
+                                                        safeSetState(() {
+                                                          _model
+                                                              .txfValorMinTextController
+                                                              ?.text = FFAppState()
+                                                                      .filtroBusca
+                                                                      .tipoValor ==
+                                                                  'Valor total'
+                                                              ? formatNumber(
+                                                                  FFAppState()
+                                                                      .filtroBusca
+                                                                      .valorTotalMin,
+                                                                  formatType:
+                                                                      FormatType
+                                                                          .decimal,
+                                                                  decimalType:
+                                                                      DecimalType
+                                                                          .commaDecimal,
+                                                                  currency:
+                                                                      'R\$ ',
+                                                                )
+                                                              : formatNumber(
+                                                                  FFAppState()
+                                                                      .filtroBusca
+                                                                      .valorAluguelMin,
+                                                                  formatType:
+                                                                      FormatType
+                                                                          .decimal,
+                                                                  decimalType:
+                                                                      DecimalType
+                                                                          .commaDecimal,
+                                                                  currency:
+                                                                      'R\$ ',
+                                                                );
+
+                                                          _model
+                                                              .txfValorMaxTextController
+                                                              ?.text = FFAppState()
+                                                                      .filtroBusca
+                                                                      .tipoValor ==
+                                                                  'Valor total'
+                                                              ? formatNumber(
+                                                                  FFAppState()
+                                                                      .filtroBusca
+                                                                      .valorTotalMax,
+                                                                  formatType:
+                                                                      FormatType
+                                                                          .decimal,
+                                                                  decimalType:
+                                                                      DecimalType
+                                                                          .commaDecimal,
+                                                                  currency:
+                                                                      'R\$ ',
+                                                                )
+                                                              : formatNumber(
+                                                                  FFAppState()
+                                                                      .filtroBusca
+                                                                      .valorAluguelMax,
+                                                                  formatType:
+                                                                      FormatType
+                                                                          .decimal,
+                                                                  decimalType:
+                                                                      DecimalType
+                                                                          .commaDecimal,
+                                                                  currency:
+                                                                      'R\$ ',
+                                                                );
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if ((_model.cboxTipoValues?.length ==
+                                                      2) ||
+                                                  (_model.cboxTipoValues
+                                                          ?.length ==
+                                                      1)
+                                              ? true
+                                              : false)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      () {
+                                                        if (_model
+                                                                .cboxTipoValues
+                                                                ?.length ==
+                                                            1) {
+                                                          return 'Apenas ${_model.cboxTipoValues?.firstOrNull}s';
+                                                        } else if (_model
+                                                                .cboxTipoValues
+                                                                ?.length ==
+                                                            2) {
+                                                          return 'Apenas ${_model.cboxTipoValues?.firstOrNull}s e ${_model.cboxTipoValues?.lastOrNull}s';
+                                                        } else {
+                                                          return 'Todos os tipos';
+                                                        }
+                                                      }(),
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model.cboxTipoValueController
+                                                                  ?.value =
+                                                              FFAppState()
+                                                                  .filtroBusca
+                                                                  .tipo;
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if (_model.dropBairroValue != null &&
+                                              (_model.dropBairroValue)!
+                                                  .isNotEmpty)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      _model.listaBairros
+                                                              .isNotEmpty
+                                                          ? functions.formatarNomesBairros(
+                                                              _model
+                                                                  .dropBairroValue!
+                                                                  .toList(),
+                                                              _model
+                                                                  .listaBairros
+                                                                  .toList())
+                                                          : 'Nenhum selecionado',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model
+                                                              .dropBairroValueController
+                                                              ?.reset();
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if (_model.choiQuartosValue == 'Todos'
+                                              ? false
+                                              : true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      '${_model.choiQuartosValue}${_model.choiQuartosValue == '  1  ' ? 'quarto' : 'quartos'}',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model
+                                                              .choiQuartosValueController
+                                                              ?.value = [
+                                                            'Todos'
+                                                          ];
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if (_model.choiSuitesValue == 'Todos'
+                                              ? false
+                                              : true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      '${_model.choiSuitesValue}${_model.choiSuitesValue == '1+' ? 'suite' : 'suites'}',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model
+                                                              .choiSuitesValueController
+                                                              ?.value = [
+                                                            'Todos'
+                                                          ];
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if (_model.choiBanheirosValue ==
+                                                  'Todos'
+                                              ? false
+                                              : true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      '${_model.choiBanheirosValue}${_model.choiBanheirosValue == '  1  ' ? ' banheiro' : ' banheiros'}',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model
+                                                              .choiBanheirosValueController
+                                                              ?.value = [
+                                                            'Todos'
+                                                          ];
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if (_model.choiVagasValue == 'Todos'
+                                              ? false
+                                              : true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      '${_model.choiVagasValue}${_model.choiVagasValue == '  1  ' ? 'vaga' : 'vagas'}',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model
+                                                              .choiVagasValueController
+                                                              ?.value = [
+                                                            'Todos'
+                                                          ];
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if ((_model.filtroMetragemMinimo ==
+                                                      _model
+                                                          .limiteMetragemMinimo) &&
+                                                  (_model.filtroMetragemMaxima ==
+                                                      _model
+                                                          .limiteMetragemMaxima)
+                                              ? false
+                                              : true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      () {
+                                                        if ((_model.filtroMetragemMinimo !=
+                                                                _model
+                                                                    .limiteMetragemMinimo) &&
+                                                            (_model.filtroMetragemMaxima !=
+                                                                _model
+                                                                    .limiteMetragemMaxima)) {
+                                                          return '${formatNumber(
+                                                            _model
+                                                                .filtroMetragemMinimo,
+                                                            formatType:
+                                                                FormatType
+                                                                    .custom,
+                                                            format:
+                                                                '#,##0.## m²',
+                                                            locale: 'pt_BR',
+                                                          )} a ${formatNumber(
+                                                            _model
+                                                                .filtroMetragemMaxima,
+                                                            formatType:
+                                                                FormatType
+                                                                    .custom,
+                                                            format:
+                                                                '#,##0.## m²',
+                                                            locale: 'pt_BR',
+                                                          )}';
+                                                        } else if (_model
+                                                                .filtroMetragemMinimo !=
+                                                            _model
+                                                                .limiteMetragemMinimo) {
+                                                          return 'A partir de ${formatNumber(
+                                                            _model
+                                                                .filtroMetragemMinimo,
+                                                            formatType:
+                                                                FormatType
+                                                                    .custom,
+                                                            format:
+                                                                '#,##0.## m²',
+                                                            locale: 'pt_BR',
+                                                          )}';
+                                                        } else if (_model
+                                                                .filtroMetragemMaxima !=
+                                                            _model
+                                                                .limiteMetragemMaxima) {
+                                                          return 'Até ${formatNumber(
+                                                            _model
+                                                                .filtroMetragemMaxima,
+                                                            formatType:
+                                                                FormatType
+                                                                    .custom,
+                                                            format:
+                                                                '#,##0.## m²',
+                                                            locale: 'pt_BR',
+                                                          )}';
+                                                        } else if (_model
+                                                                .filtroMetragemMinimo ==
+                                                            _model
+                                                                .filtroMetragemMaxima) {
+                                                          return formatNumber(
+                                                            _model
+                                                                .filtroMetragemMinimo,
+                                                            formatType:
+                                                                FormatType
+                                                                    .custom,
+                                                            format:
+                                                                '#,##0.## m²',
+                                                            locale: 'pt_BR',
+                                                          );
+                                                        } else {
+                                                          return '';
+                                                        }
+                                                      }(),
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        _model.filtroMetragemMinimo =
+                                                            _model
+                                                                .limiteMetragemMinimo;
+                                                        _model.filtroMetragemMaxima =
+                                                            _model
+                                                                .limiteMetragemMaxima;
+                                                        safeSetState(() {});
+                                                        safeSetState(() {
+                                                          _model.txfMetragemMinTextController
+                                                                  ?.text =
+                                                              formatNumber(
+                                                            FFAppState()
+                                                                .filtroBusca
+                                                                .metrosQuadradosMin,
+                                                            formatType:
+                                                                FormatType
+                                                                    .custom,
+                                                            format:
+                                                                '#,##0.## m²',
+                                                            locale: 'pt_BR',
+                                                          );
+
+                                                          _model.txfMetragemMaxTextController
+                                                                  ?.text =
+                                                              formatNumber(
+                                                            FFAppState()
+                                                                .filtroBusca
+                                                                .metrosQuadradosMax,
+                                                            formatType:
+                                                                FormatType
+                                                                    .custom,
+                                                            format:
+                                                                '#,##0.## m²',
+                                                            locale: 'pt_BR',
+                                                          );
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if (_model.sthExclusivoValue ?? true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      'Exclusivo',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model.sthExclusivoValue =
+                                                              FFAppState()
+                                                                  .filtroBusca
+                                                                  .exclusivo;
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if (_model.cboxMobiliaValue ?? true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      'Mobiliado',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model.cboxMobiliaValue =
+                                                              FFAppState()
+                                                                  .filtroBusca
+                                                                  .temMobilia;
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if (_model.cboxPetsValue ?? true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      'Aceita Pets',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model.cboxPetsValue =
+                                                              FFAppState()
+                                                                  .filtroBusca
+                                                                  .aceitaPet;
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if (_model.cboxQuintalValue ?? true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      'Tem Área verde/quintal',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model.cboxQuintalValue =
+                                                              FFAppState()
+                                                                  .filtroBusca
+                                                                  .temAreaVerde;
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if (_model.cboxPiscinaValue ?? true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      'TemPiscina',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model.cboxPiscinaValue =
+                                                              FFAppState()
+                                                                  .filtroBusca
+                                                                  .temPiscina;
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if (_model.cboxServicoValue ?? true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      'Tem Área de serviço',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model.cboxServicoValue =
+                                                              FFAppState()
+                                                                  .filtroBusca
+                                                                  .temAreaServico;
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if (_model.cboxChurrasqueiraValue ??
+                                              true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      'Tem piscina',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model.cboxChurrasqueiraValue =
+                                                              FFAppState()
+                                                                  .filtroBusca
+                                                                  .temChurrasqueira;
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if (_model.cboxInternetValue ?? true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      'Tem Internet inclusa',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model.cboxInternetValue =
+                                                              FFAppState()
+                                                                  .filtroBusca
+                                                                  .internetInclusa;
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if (_model.cboxEnergiaValue ?? true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      'Tem Energia inclusa',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model.cboxEnergiaValue =
+                                                              FFAppState()
+                                                                  .filtroBusca
+                                                                  .energiaInclusa;
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                          if (_model.cboxAguaValue ?? true)
+                                            Container(
+                                              height: 32.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                borderRadius:
+                                                    BorderRadius.circular(24.0),
+                                              ),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 6.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      'Tem Água inclusa',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .poppins(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                    ),
+                                                    InkWell(
+                                                      splashColor:
+                                                          Colors.transparent,
+                                                      focusColor:
+                                                          Colors.transparent,
+                                                      hoverColor:
+                                                          Colors.transparent,
+                                                      highlightColor:
+                                                          Colors.transparent,
+                                                      onTap: () async {
+                                                        safeSetState(() {
+                                                          _model.cboxAguaValue =
+                                                              FFAppState()
+                                                                  .filtroBusca
+                                                                  .aguaInclusa;
+                                                        });
+                                                      },
+                                                      child: Icon(
+                                                        FFIcons.kcloseLine,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .primaryBackground,
+                                                        size: 18.0,
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 6.0)),
+                                                ),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ],
                                   ),
-                                ],
-                              ),
-                            ]
-                                .divide(SizedBox(height: 20.0))
-                                .addToStart(SizedBox(height: 20.0))
-                                .addToEnd(SizedBox(height: 20.0)),
+                                ),
+                              ]
+                                  .divide(SizedBox(height: 20.0))
+                                  .addToStart(SizedBox(height: 20.0))
+                                  .addToEnd(SizedBox(height: 20.0)),
+                            ),
                           ),
                         ),
                       ).animateOnPageLoad(
@@ -2067,9 +2919,9 @@ class _ComponeteFiltroWidgetState extends State<ComponeteFiltroWidget>
                             ),
                             FlutterFlowDropDown<int>(
                               multiSelectController: _model
-                                      .dropDownValueController ??=
+                                      .dropBairroValueController ??=
                                   FormListFieldController<int>(
-                                      _model.dropDownValue ??= List<int>.from(
+                                      _model.dropBairroValue ??= List<int>.from(
                                 FFAppState().filtroBusca.bairrosSelecionados ??
                                     [],
                               )),
@@ -2161,7 +3013,7 @@ class _ComponeteFiltroWidgetState extends State<ComponeteFiltroWidget>
                               isSearchable: true,
                               isMultiSelect: true,
                               onMultiSelectChanged: (val) => safeSetState(
-                                  () => _model.dropDownValue = val),
+                                  () => _model.dropBairroValue = val),
                             ),
                           ]
                               .divide(SizedBox(height: 20.0))
@@ -4149,8 +5001,8 @@ class _ComponeteFiltroWidgetState extends State<ComponeteFiltroWidget>
                                       (_model.cboxInternetValue == false) &&
                                       (_model.cboxEnergiaValue == false) &&
                                       (_model.cboxAguaValue == false) &&
-                                      !(_model.dropDownValue != null &&
-                                          (_model.dropDownValue)!
+                                      !(_model.dropBairroValue != null &&
+                                          (_model.dropBairroValue)!
                                               .isNotEmpty))) {
                                     if (FFAppState().filtroBusca.tipoValor ==
                                         'Valor total') {
@@ -4323,7 +5175,7 @@ class _ComponeteFiltroWidgetState extends State<ComponeteFiltroWidget>
                                         aguaInclusa: _model.cboxAguaValue,
                                         energiaInclusa: _model.cboxEnergiaValue,
                                         bairrosSelecionados:
-                                            _model.dropDownValue,
+                                            _model.dropBairroValue,
                                       );
                                       safeSetState(() {});
                                       _model.outFiltroTotal =
@@ -4643,7 +5495,7 @@ class _ComponeteFiltroWidgetState extends State<ComponeteFiltroWidget>
                                         aguaInclusa: _model.cboxAguaValue,
                                         energiaInclusa: _model.cboxEnergiaValue,
                                         bairrosSelecionados:
-                                            _model.dropDownValue,
+                                            _model.dropBairroValue,
                                       );
                                       safeSetState(() {});
                                       _model.outFiltroAluguel =

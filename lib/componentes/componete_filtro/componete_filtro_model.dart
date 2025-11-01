@@ -71,8 +71,6 @@ class ComponeteFiltroModel extends FlutterFlowModel<ComponeteFiltroWidget> {
 
   // Stores action output result for [Backend Call - Query Rows] action in ComponeteFiltro widget.
   List<BairrosStatsRow>? outFiltroBairro;
-  // Stores action output result for [Backend Call - Query Rows] action in limpar_Filtros widget.
-  List<QuitinetesComFotoRow>? outFiltroLimpar;
   // State field(s) for txf_ValorMin widget.
   FocusNode? txfValorMinFocusNode;
   TextEditingController? txfValorMinTextController;
@@ -86,9 +84,9 @@ class ComponeteFiltroModel extends FlutterFlowModel<ComponeteFiltroWidget> {
   List<String>? get cboxTipoValues => cboxTipoValueController?.value;
   set cboxTipoValues(List<String>? v) => cboxTipoValueController?.value = v;
 
-  // State field(s) for DropDown widget.
-  List<int>? dropDownValue;
-  FormFieldController<List<int>>? dropDownValueController;
+  // State field(s) for drop_Bairro widget.
+  List<int>? dropBairroValue;
+  FormFieldController<List<int>>? dropBairroValueController;
   // State field(s) for choi_Quartos widget.
   FormFieldController<List<String>>? choiQuartosValueController;
   String? get choiQuartosValue =>

@@ -133,3 +133,41 @@ double validarValorMaximo(
 
   return valor;
 }
+
+String formatarNomesBairros(
+  List<int> bairroId,
+  List<BairrosStatsRow> bairroNome,
+) {
+  if (bairroId.isEmpty) return "Todos os bairros";
+
+  try {
+    // NOVA LÓGICA: Verificar se todos os bairros estão selecionados
+    if (bairroId.length == bairroNome.length) {
+      return "Todos os bairros";
+    }
+
+    // Criar Map para lookup O(1)
+    Map<int, String> bairroMap = {};
+    for (var bairro in bairroNome) {
+      if (bairro.bairroId != null && bairro.bairroNome != null) {
+        bairroMap[bairro.bairroId!] = bairro.bairroNome!;
+      }
+    }
+
+    // Busca otimizada
+    List<String> nomes =
+        bairroId.map((id) => bairroMap[id] ?? "Bairro $id").toList();
+
+    // Retorno baseado na quantidade
+    switch (nomes.length) {
+      case 1:
+        return nomes[0];
+      case 2:
+        return "${nomes[0]} e ${nomes[1]}";
+      default:
+        return "${nomes.length} bairros selecionados";
+    }
+  } catch (e) {
+    return "${bairroId.length} bairros selecionados";
+  }
+}
